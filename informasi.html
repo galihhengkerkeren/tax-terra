@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Terra - Informasi Bidang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 1. SETUP DASAR (Konsisten dengan halaman lain) */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body {
+            background: linear-gradient(180deg, #5c8cd3 0%, #033c84 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* 2. LOGO */
+        .header-logo {
+            margin-top: 60px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .logo-img {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        /* 3. KONTAINER INFORMASI (GLASS) */
+        .info-container {
+            width: 100%;
+            flex: 1; /* Mengisi sisa ruang ke bawah */
+            background: rgba(255, 255, 255, 0.15); /* Transparan */
+            backdrop-filter: blur(10px); /* Efek blur */
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            padding: 30px 25px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Judul Halaman */
+        .page-title {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        /* 4. LIST DATA (Grid Layout untuk kerapian) */
+        .data-row {
+            display: flex;
+            margin-bottom: 12px;
+            color: white;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .label {
+            width: 140px; /* Lebar kolom kiri tetap */
+            font-weight: 600;
+            flex-shrink: 0; /* Agar tidak mengecil */
+        }
+
+        .separator {
+            width: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .value {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        /* 5. STATUS PEMBAYARAN */
+        .status-container {
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            font-size: 28px; /* Ukuran besar sesuai gambar */
+            color: white;
+            font-weight: 700;
+        }
+
+        .status-value {
+            color: #ff4d4d; /* Warna MERAH terang */
+            margin-left: 10px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+
+        /* 6. TOMBOL BAWAH */
+        .btn-container {
+            margin-top: auto; /* Dorong ke paling bawah */
+            padding-bottom: 20px;
+            width: 100%;
+        }
+
+        .btn-next {
+            display: block;
+            width: 100%;
+            background-color: #1e60cc;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            text-decoration: none; /* Hapus garis bawah link */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: background 0.2s;
+        }
+
+        .btn-next:hover {
+            background-color: #154ba3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-logo">
+        <img src="assets/logo.png" alt="Tax Terra" class="logo-img">
+    </div>
+
+    <div class="info-container">
+        
+        <h2 class="page-title">Informasi Bidang</h2>
+
+        <div class="data-wrapper">
+            <div class="data-row">
+                <span class="label">Nama</span>
+                <span class="separator">:</span>
+                <span class="value">Dominikus Galih</span>
+            </div>
+
+            <div class="data-row">
+                <span class="label">NIB</span>
+                <span class="separator">:</span>
+                <span class="value">31.03.12.11.00212</span>
+            </div>
+
+            <div class="data-row">
+                <span class="label">Nomor Hak</span>
+                <span class="separator">:</span>
+                <span class="value">00959</span>
+            </div>
+
+            <div class="data-row">
+                <span class="label">NOP</span>
+                <span class="separator">:</span>
+                <span class="value">112233344455566667</span>
+            </div>
+
+            <div class="data-row">
+                <span class="label">Luas</span>
+                <span class="separator">:</span>
+                <span class="value">535 m</span>
+            </div>
+
+            <div class="data-row">
+                <span class="label">PBB Terhutang</span>
+                <span class="separator">:</span>
+                <span class="value">Rp. 64.000</span>
+            </div>
+        </div>
+
+        <div class="status-container">
+            Status : <span class="status-value">Belum Terbayar</span>
+        </div>
+
+        <div class="btn-container">
+            <a href="pembayaran.html" class="btn-next">Pilih Metode Pembayaran</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

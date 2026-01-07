@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Terra - Penandaan Lokasi</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS RESET & LAYOUT */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body, html { height: 100%; width: 100%; overflow: hidden; }
+
+        /* PETA */
+        #map { height: 100%; width: 100%; position: absolute; top: 0; left: 0; z-index: 0; background: #202020; }
+
+        /* LOGO */
+        .logo-container {
+            position: absolute;
+            top: 30px;
+            left: 20px;
+            z-index: 1000;
+        }
+        .logo-img {
+            width: 160px;
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+        }
+
+        /* TOMBOL KANAN */
+        .action-buttons {
+            position: absolute;
+            bottom: 180px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .floating-btn-group {
+            background-color: #5c8cd3;
+            border-radius: 15px;
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            padding: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .icon-btn:hover { color: #d1e3ff; }
+        .divider { height: 1px; background-color: rgba(255,255,255,0.3); margin: 0 10px; }
+
+        /* PANEL BAWAH */
+        .bottom-panel {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #5c8cd3;
+            z-index: 1000;
+            padding: 20px 20px 30px 20px;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .panel-label { color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px; display: block; }
+        .input-group { display: flex; gap: 10px; max-width: 600px; margin: 0 auto; }
+        .nop-input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            background-color: #dbeafe;
+            font-size: 14px;
+            outline: none;
+        }
+        .submit-btn {
+            background-color: #1e40af;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        /* Modifikasi Popup agar terlihat modern */
+        .leaflet-popup-content-wrapper {
+            border-radius: 10px;
+            padding: 5px;
+        }
+        .leaflet-control-attribution { font-size: 9px; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <div class="logo-container">
+        <img src="assets/logo.png" alt="Tax Terra" class="logo-img">
+    </div>
+
+    <div class="action-buttons">
+        <div class="floating-btn-group">
+            <button class="icon-btn" title="Info"><i class="fas fa-info-circle"></i></button>
+            <div class="divider"></div>
+            <button class="icon-btn" onclick="goToCurrentLocation()" title="Lokasi Saya"><i class="fas fa-location-arrow"></i></button>
+        </div>
+    </div>
+
+    <div class="bottom-panel">
+        <label class="panel-label">Nomor identitas Objek Pajak</label>
+        <div class="input-group">
+            <input type="text" id="nopInput" class="nop-input" placeholder="Klik peta untuk pilih lokasi...">
+            <button class="submit-btn"><i class="fas fa-sign-in-alt"></i></button>
+        </div>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        
+        const btnSubmit = document.querySelector('.submit-btn');
+        const inputNop = document.querySelector('.nop-input');
+
+        // TAMBAHKAN EVENT LISTENER KLIK
+        btnSubmit.addEventListener('click', function() {
+            // Cek apakah input kosong (Validasi sederhana)
+            if(inputNop.value.trim() === "") {
+                alert("Silakan pilih lokasi di peta atau masukkan NOP terlebih dahulu!");
+            } else {
+                // Animasi loading sederhana (opsional)
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                
+                // Delay sebentar seolah sedang memproses, lalu pindah halaman
+                setTimeout(() => {
+                    // ARAHKAN KE HALAMAN PEMBAYARAN
+                    window.location.href = 'informasi.html'; 
+                }, 500);
+            }
+        });
+    </script>
+    
+    <script>
+        // 1. Inisialisasi Peta
+        var map = L.map('map', {
+            zoomControl: false // Matikan kontrol zoom bawaan
+        }).setView([-7.7956, 110.3695], 18); // Default: Yogyakarta
+
+        // 2. Tambahkan Layer Satelit (Esri)
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Variabel untuk menyimpan marker yang aktif
+        var currentMarker = null;
+
+        // 3. Event Listener: KLIK PADA PETA
+        map.on('click', function(e) {
+            var lat = e.latlng.lat;
+            var lng = e.latlng.lng;
+
+            // Hapus marker sebelumnya jika ada (agar hanya ada 1 titik)
+            if (currentMarker) {
+                map.removeLayer(currentMarker);
+            }
+
+            // Tambahkan marker baru di titik yang diklik
+            currentMarker = L.marker([lat, lng]).addTo(map);
+
+            // Tampilkan popup informasi koordinat
+            currentMarker.bindPopup("<b>Lokasi Terpilih</b><br>Lat: " + lat.toFixed(5) + "<br>Lng: " + lng.toFixed(5)).openPopup();
+
+            // Opsional: Masukkan koordinat ke dalam input field bawah (feedback visual)
+            document.getElementById('nopInput').value = lat.toFixed(6) + ", " + lng.toFixed(6);
+            
+            // Efek animasi gerak sedikit ke titik tersebut
+            map.panTo([lat, lng]);
+        });
+
+        // 4. Fungsi Lokasi Saya (GPS)
+        function goToCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    
+                    // Terbang ke lokasi
+                    map.flyTo([lat, lng], 19);
+
+                    // Otomatis tandai lokasi saya
+                    if (currentMarker) map.removeLayer(currentMarker);
+                    currentMarker = L.marker([lat, lng]).addTo(map);
+                    currentMarker.bindPopup("<b>Lokasi Anda</b>").openPopup();
+                    
+                }, () => {
+                    alert("Gagal mengambil lokasi. Pastikan GPS aktif.");
+                });
+            } else {
+                alert("Browser ini tidak mendukung fitur lokasi.");
+            }
+        }
+    </script>
+</body>
+</html>

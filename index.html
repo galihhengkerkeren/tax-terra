@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Terra Login</title>
+    <style>
+        /* 1. RESET & BASIC SETUP */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Membuat background gradasi biru seperti di foto */
+            background: linear-gradient(180deg, #5c8cd3 0%, #033c84 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 2. CONTAINER UTAMA */
+        .login-container {
+            width: 100%;
+            max-width: 350px; /* Membatasi lebar agar pas tampilan mobile */
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 3. STYLE GAMBAR LOGO BARU */
+        .logo-img {
+            width: 80%;         /* Agar responsif di layar kecil */
+            max-width: 280px;   /* Batas lebar maksimal agar tidak terlalu besar */
+            height: auto;       /* Menjaga rasio gambar */
+            margin-bottom: 50px; /* Jarak ke form input */
+            display: block;
+        }
+
+        /* 4. FORM ELEMENTS */
+        .form-group {
+            width: 100%;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 8px;
+            margin-left: 5px;
+            font-size: 16px;
+        }
+
+        /* Efek Input Transparan (Glass Effect) */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 15px;
+            border: none;
+            /* Warna putih dengan transparansi 20% */
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: background-color 0.3s;
+        }
+
+        /* Saat input diklik */
+        input:focus {
+            background-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+        }
+
+        /* 5. TOMBOL MASUK */
+        .btn-submit {
+            margin-top: 15px;
+            background-color: #1e7aff; /* Biru terang */
+            color: white;
+            font-weight: bold;
+            border: none;
+            padding: 12px 80px; /* Padding horizontal lebih lebar */
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-submit:hover {
+            background-color: #1560c9;
+            transform: scale(1.05);
+        }
+
+        /* 6. FOOTER / LINKS */
+        .footer {
+            margin-top: 50px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .footer a {
+            color: #1e7aff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+            color: #6baaff;
+        }
+
+        .copyright {
+            margin-top: 80px; /* Jarak jauh ke bawah */
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        
+        <img src="assets/logo.png" alt="Tax Terra Logo" class="logo-img">
+
+        <form id="loginForm" style="width: 100%;">
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="off" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Masuk</button>
+        </form>
+
+        <div class="footer">
+            <p>Belum memiliki akun ? <a href="#">Daftar</a></p>
+        </div>
+
+        <div class="copyright">
+            Provided by @galihalwaysbekind
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            // 1. Mencegah form melakukan reload halaman secara default
+            event.preventDefault(); 
+            
+            // 2. (Opsional) Di sini kamu bisa cek username/password dummy
+            // var user = document.getElementById('username').value;
+            // if(user === "admin") { ... }
+
+            // 3. Langsung pindah ke halaman homepage.html
+            // Pastikan file homepage.html sudah ada di folder yang sama
+            window.location.href = 'homepage.html';
+        });
+    </script>
+
+</body>
+</html>

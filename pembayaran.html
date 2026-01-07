@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Terra - Pembayaran</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 1. SETUP DASAR (Sama dengan halaman Login) */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body {
+            background: linear-gradient(180deg, #5c8cd3 0%, #033c84 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden; /* Mencegah scroll samping */
+        }
+
+        /* 2. LOGO (Bagian Atas) */
+        .header-logo {
+            margin-top: 60px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .logo-img {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        /* 3. KONTAINER UTAMA (PANEL BAWAH) */
+        .payment-container {
+            width: 100%;
+            flex: 1; /* Mengisi sisa ruang ke bawah */
+            background: rgba(255, 255, 255, 0.15); /* Transparan putih */
+            backdrop-filter: blur(10px); /* Efek blur/kaca */
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .title {
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 20px;
+            margin-left: 5px;
+        }
+
+        /* 4. ACCORDION (List Pembayaran) */
+        .accordion-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .accordion-item:first-child { border-top-left-radius: 15px; border-top-right-radius: 15px; }
+        .accordion-item:last-of-type { border-bottom: none; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; }
+
+        .accordion-header {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            color: white;
+            font-weight: 500;
+            user-select: none; /* Agar teks tidak terblok saat diklik cepat */
+        }
+
+        .accordion-header:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .icon-left {
+            font-size: 24px;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .arrow-icon {
+            transition: transform 0.3s ease;
+            font-size: 14px;
+        }
+
+        /* Kelas aktif untuk memutar panah */
+        .accordion-item.active .arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .content-inner {
+            padding: 15px 20px;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        /* Pilihan Bank (Radio Button Custom) */
+        .bank-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .bank-option:hover { background: rgba(255,255,255,0.05); }
+        .bank-option input { margin-right: 10px; }
+
+
+        /* 5. TOMBOL KONFIRMASI (Sticky di Bawah) */
+        .btn-confirm-container {
+            margin-top: auto; /* Dorong ke paling bawah container */
+            padding-top: 20px;
+            width: 100%;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            background-color: #1e60cc;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: background 0.2s;
+        }
+
+        .btn-confirm:hover {
+            background-color: #154ba3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-logo">
+        <img src="assets/logo.png" alt="Tax Terra" class="logo-img">
+    </div>
+
+    <div class="payment-container">
+        
+        <h2 class="title">Metode Pembayaran</h2>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div style="display: flex; align-items: center;">
+                    <i class="fas fa-university icon-left"></i> <span>Transfer Bank</span>
+                </div>
+                <i class="fas fa-chevron-up arrow-icon"></i>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <label class="bank-option"><input type="radio" name="payment" value="bca"> Bank BCA</label>
+                    <label class="bank-option"><input type="radio" name="payment" value="mandiri"> Bank Mandiri</label>
+                    <label class="bank-option"><input type="radio" name="payment" value="bri"> Bank BRI</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div style="display: flex; align-items: center;">
+                    <i class="fas fa-wallet icon-left"></i> <span>Dompet Digital</span>
+                </div>
+                <i class="fas fa-chevron-up arrow-icon"></i>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <label class="bank-option"><input type="radio" name="payment" value="gopay"> GoPay</label>
+                    <label class="bank-option"><input type="radio" name="payment" value="ovo"> OVO</label>
+                    <label class="bank-option"><input type="radio" name="payment" value="dana"> DANA</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div style="display: flex; align-items: center;">
+                    <i class="far fa-credit-card icon-left"></i> <span>Virtual Account</span>
+                </div>
+                <i class="fas fa-chevron-up arrow-icon"></i>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <p>Nomor Virtual Account akan dibuat setelah konfirmasi.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-confirm-container">
+            <button class="btn-confirm" onclick="prosesBayar()">Konfirmasi Pembayaran</button>
+            <script>
+                function prosesBayar() {
+                    // 1. Cek apakah metode pembayaran sudah dipilih (Opsional)
+                    const selectedPayment = document.querySelector('input[name="payment"]:checked');
+                    
+                    if (!selectedPayment) {
+                        alert("Mohon pilih metode pembayaran terlebih dahulu.");
+                        return;
+                    }
+
+                    // 2. Ubah teks tombol jadi loading (Opsional, untuk efek visual)
+                    const btn = document.querySelector('.btn-confirm');
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+
+                    // 3. Pindah ke halaman sukses setelah jeda singkat
+                    setTimeout(() => {
+                        // ARAHKAN KE HALAMAN SUKSES
+                        window.location.href = 'pembayaransukses.html'; 
+                    }, 1000); // Delay 1 detik
+                }
+            </script>
+        </div>
+        
+    </div>
+
+    <script>
+        // Fungsi untuk animasi Accordion
+        function toggleAccordion(element) {
+            // Ambil parent dari header yang diklik
+            const item = element.parentElement;
+            
+            // Toggle class 'active' untuk rotasi panah
+            item.classList.toggle('active');
+
+            // Logika buka tutup content
+            const content = item.querySelector('.accordion-content');
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null; // Tutup
+            } else {
+                // Tutup accordion lain jika ingin hanya satu yang terbuka (opsional)
+                document.querySelectorAll('.accordion-content').forEach(el => el.style.maxHeight = null);
+                document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+                
+                // Buka yang diklik
+                item.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px"; // Buka sesuai tinggi konten
+            }
+        }
+    </script>
+
+</body>
+</html>

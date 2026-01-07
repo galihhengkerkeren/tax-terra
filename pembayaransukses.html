@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Terra - Sukses</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. SETUP DASAR */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(180deg, #5c8cd3 0%, #033c84 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between; /* Menyebar konten atas, tengah, bawah */
+            overflow: hidden;
+        }
+
+        /* 2. LOGO (Pojok Kiri Atas) */
+        .logo-container {
+            width: 100%;
+            padding: 30px 20px;
+        }
+        .logo-img {
+            width: 150px;
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        /* 3. KONTEN TENGAH (TEKS) */
+        .content-center {
+            text-align: center;
+            color: white;
+            margin-bottom: 100px; /* Geser sedikit ke atas */
+        }
+
+        .main-text {
+            /* Font sambung/cursive */
+            font-family: 'Pacifico', cursive; 
+            font-size: 48px;
+            margin-bottom: 10px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .sub-text {
+            font-family: 'Segoe UI', serif; /* Font serif seperti di gambar */
+            font-size: 20px;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        /* 4. KONTAINER TOMBOL BAWAH (GLASS EFFECT) */
+        .bottom-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15); /* Transparan */
+            backdrop-filter: blur(10px);
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            padding: 25px 20px 40px 20px; /* Padding bawah lebih besar */
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-back {
+            display: block;
+            width: 100%;
+            background-color: #6a9ce6; /* Warna biru muda sesuai gambar */
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 15px;
+            border: none;
+            border-radius: 50px; /* Bulat penuh */
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #8bb5f2;
+            transform: scale(1.02);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <img src="assets/logo.png" alt="Tax Terra" class="logo-img">
+    </div>
+
+    <div class="content-center">
+        <h1 class="main-text">Terimakasih</h1>
+        <p class="sub-text">
+            Telah Membayar Pajak<br>
+            Tepat waktu
+        </p>
+    </div>
+
+    <div class="bottom-container">
+        <a href="homepage.html" class="btn-back">Kembali</a>
+    </div>
+
+</body>
+</html>
